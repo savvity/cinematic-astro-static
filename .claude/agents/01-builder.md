@@ -672,32 +672,45 @@ const navLinks = [
 </nav>
 
 <script>
-  const navbar = document.getElementById('navbar')
   const navInner = document.getElementById('nav-inner')
   const toggle = document.getElementById('nav-toggle')
   const mobileMenu = document.getElementById('mobile-menu')
 
-  // Morph navbar on scroll past hero
+  function applyScrolledState() {
+    navInner?.classList.add('bg-white/80', 'backdrop-blur-xl', 'shadow-lg', 'border', 'border-black/10')
+    navInner?.querySelectorAll('a:not(.btn-primary)').forEach(a => {
+      (a as HTMLElement).style.color = 'var(--color-dark)'
+    })
+    const logo = navInner?.querySelector('a:first-child') as HTMLElement
+    if (logo) logo.style.color = 'var(--color-dark)'
+    if (toggle) (toggle as HTMLElement).style.color = 'var(--color-dark)'
+  }
+
+  function applyTransparentState() {
+    navInner?.classList.remove('bg-white/80', 'backdrop-blur-xl', 'shadow-lg', 'border', 'border-black/10')
+    navInner?.querySelectorAll('a:not(.btn-primary)').forEach(a => {
+      (a as HTMLElement).style.color = 'color-mix(in srgb, var(--color-bg) 80%, transparent)'
+    })
+    const logo = navInner?.querySelector('a:first-child') as HTMLElement
+    if (logo) logo.style.color = 'var(--color-bg)'
+    if (toggle) (toggle as HTMLElement).style.color = 'var(--color-bg)'
+  }
+
+  // On pages with a hero: transparent over hero, opaque once scrolled past.
+  // On pages without a hero (Services, About, Contact, Blog, etc.): apply
+  // the opaque state immediately so text is visible on the light background.
   const hero = document.querySelector('[data-hero]')
   if (hero) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) {
-        navInner?.classList.add('bg-white/80', 'backdrop-blur-xl', 'shadow-lg', 'border', 'border-black/10')
-        navInner?.querySelectorAll('a:not(.btn-primary)').forEach(a => {
-          (a as HTMLElement).style.color = 'var(--color-dark)'
-        })
-        const logo = navInner?.querySelector('a:first-child') as HTMLElement
-        if (logo) logo.style.color = 'var(--color-dark)'
+        applyScrolledState()
       } else {
-        navInner?.classList.remove('bg-white/80', 'backdrop-blur-xl', 'shadow-lg', 'border', 'border-black/10')
-        navInner?.querySelectorAll('a:not(.btn-primary)').forEach(a => {
-          (a as HTMLElement).style.color = 'color-mix(in srgb, var(--color-bg) 80%, transparent)'
-        })
-        const logo = navInner?.querySelector('a:first-child') as HTMLElement
-        if (logo) logo.style.color = 'var(--color-bg)'
+        applyTransparentState()
       }
     }, { threshold: 0.1 })
     observer.observe(hero)
+  } else {
+    applyScrolledState()
   }
 
   // Mobile toggle
