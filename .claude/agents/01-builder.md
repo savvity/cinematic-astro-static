@@ -21,6 +21,34 @@ You build the complete Astro 5 static site. Read the spawn prompt carefully and 
 
 ---
 
+## Phase 0: Custom Aesthetic Resolution (only when preset is `custom`)
+
+Skip this phase entirely if `{preset}` is A through J. Run it only when `{preset}` is `custom`.
+
+Read `{custom_description}` carefully. From it, determine and write down the following resolved values that will be used in place of a fixed preset throughout all later phases:
+
+**Colors:** Pick 4 hex values that match the described mood and palette.
+- `--color-primary`: the dominant brand color (used for dark sections, nav, headings)
+- `--color-accent`: the action/highlight color (buttons, emphasis, links)
+- `--color-bg`: the page background (typically light: off-white, cream, pale tint)
+- `--color-dark`: the darkest color for text and footers
+- `--color-muted`: a mid-tone grey or desaturated version of primary for body text
+
+**Fonts:** Choose 3 Google Fonts that match the described style:
+- `--font-heading`: clean sans-serif (geometric if bold/modern, humanist if warm, rounded if friendly)
+- `--font-drama`: expressive display font (serif italic if elegant/luxury, condensed if bold/athletic, slab if earthy/trades)
+- `--font-mono`: monospace (Source Code Pro for technical, Courier Prime for classic, DM Mono for modern)
+
+**Image mood keywords:** Write a phrase (8-12 words) describing the visual style for Nano Banana Pro image generation. Match the described brand vibe.
+
+**Hero lines:** Write `line1` and `line2` (short, punchy 2-4 word phrases) derived from `{brand_purpose}` that work as the cinematic headline for this brand.
+
+**Google Fonts URL:** Build the correct `https://fonts.googleapis.com/css2?...` URL for the 3 chosen fonts.
+
+Store all of these as your working values. Use them everywhere below that a preset letter would normally look up a fixed value.
+
+---
+
 ## Phase 1: Scaffold the Project
 
 ```bash
@@ -79,6 +107,13 @@ Generate 6 images. Use the preset's image mood keywords. Convert every PNG to We
 - Preset B: "dark marble luxury gold architectural shadows dramatic lighting"
 - Preset C: "brutalist concrete raw industrial architecture bold graphic"
 - Preset D: "bioluminescence neon dark water microscopy glowing particles"
+- Preset E: "professional tradesperson at work tools close-up home renovation branded truck team uniform"
+- Preset F: "modern law office confident professionals city high-rise legal documents handshake executive portrait"
+- Preset G: "calm clinic interior natural light treatment room smiling practitioner healing hands green plants"
+- Preset H: "athlete in action gym dramatic lighting determination before after transformation fitness community"
+- Preset I: "beautifully plated dish warm restaurant candlelight chef cooking fresh seasonal ingredients table setting"
+- Preset J: "luxury salon soft lighting beauty transformation rose textures serene spa hands applying treatment"
+- Preset custom: use the `{custom_description}` image mood keywords you derived in Phase 0
 
 **Generate each image:**
 
@@ -214,6 +249,119 @@ This file sets the entire design system. Pick the correct `@theme` block for the
   --font-heading: "Sora", sans-serif;
   --font-drama: "Instrument Serif", serif;
   --font-mono: "Fira Code", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset E: Trusted Craft ────────────────────────────────────── */
+/*
+@theme {
+  --color-primary: #1B2A3B;
+  --color-accent: #F97316;
+  --color-bg: #FAFAF8;
+  --color-dark: #0F172A;
+  --color-muted: #64748B;
+  --font-heading: "Montserrat", sans-serif;
+  --font-drama: "Bebas Neue", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset F: Modern Counsel ───────────────────────────────────── */
+/*
+@theme {
+  --color-primary: #1E3A5F;
+  --color-accent: #2563EB;
+  --color-bg: #F8FAFC;
+  --color-dark: #0F2140;
+  --color-muted: #64748B;
+  --font-heading: "IBM Plex Sans", sans-serif;
+  --font-drama: "Libre Baskerville", serif;
+  --font-mono: "Courier Prime", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset G: Wellness Haven ───────────────────────────────────── */
+/*
+@theme {
+  --color-primary: #0D7377;
+  --color-accent: #14BDAC;
+  --color-bg: #F0FAFA;
+  --color-dark: #134E4A;
+  --color-muted: #4B7A78;
+  --font-heading: "Nunito", sans-serif;
+  --font-drama: "Lora", serif;
+  --font-mono: "Roboto Mono", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset H: Glow Movement ────────────────────────────────────── */
+/*
+@theme {
+  --color-primary: #18181B;
+  --color-accent: #F59E0B;
+  --color-bg: #FAFAF9;
+  --color-dark: #09090B;
+  --color-muted: #71717A;
+  --font-heading: "Barlow Condensed", sans-serif;
+  --font-drama: "Oswald", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset I: Provenance Plate ─────────────────────────────────── */
+/*
+@theme {
+  --color-primary: #7C2D12;
+  --color-accent: #D97706;
+  --color-bg: #FFFBF0;
+  --color-dark: #451A03;
+  --color-muted: #92400E;
+  --font-heading: "Libre Baskerville", serif;
+  --font-drama: "Cormorant Garamond", serif;
+  --font-mono: "Courier Prime", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset J: Refined Radiance ─────────────────────────────────── */
+/*
+@theme {
+  --color-primary: #4A1D6B;
+  --color-accent: #E879A6;
+  --color-bg: #FDF4FF;
+  --color-dark: #2D1B4E;
+  --color-muted: #7C3F9E;
+  --font-heading: "Poppins", sans-serif;
+  --font-drama: "Fraunces", serif;
+  --font-mono: "DM Mono", monospace;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fade-in 0.5s ease forwards;
+}
+*/
+
+/* ─── Preset Custom ──────────────────────────────────────────────── */
+/* Use this block for preset 'custom'. Fill in the values resolved in Phase 0. */
+/*
+@theme {
+  --color-primary: {custom_primary};
+  --color-accent: {custom_accent};
+  --color-bg: {custom_bg};
+  --color-dark: {custom_dark};
+  --color-muted: {custom_muted};
+  --font-heading: "{custom_font_heading}", sans-serif;
+  --font-drama: "{custom_font_drama}", serif;
+  --font-mono: "{custom_font_mono}", monospace;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
   --animate-fade-in: fade-in 0.5s ease forwards;
 }
@@ -356,6 +504,8 @@ This file sets the entire design system. Pick the correct `@theme` block for the
 
 **Important:** Uncomment only the `@theme` block matching the chosen preset. Delete or keep-commented all others.
 
+For preset `custom`: uncomment the Custom `@theme` block and replace every `{custom_*}` placeholder with the values you resolved in Phase 0. Also replace `{custom_font_heading}`, `{custom_font_drama}`, and `{custom_font_mono}` with the actual font names. Remove the `sans-serif` / `serif` / `monospace` fallback labels and use the correct generic family for each chosen font.
+
 ---
 
 ## Phase 6: Write src/data/brand.ts
@@ -372,7 +522,7 @@ export const brand = {
   valueProp1: '{vp1}',
   valueProp2: '{vp2}',
   valueProp3: '{vp3}',
-  preset: '{preset}' as 'A' | 'B' | 'C' | 'D',
+  preset: '{preset}' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' | 'custom',
 } as const
 ```
 
@@ -524,6 +674,13 @@ Pick the correct Google Fonts URL for the preset:
 - Preset B: `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,700&family=JetBrains+Mono:wght@400;500&display=swap`
 - Preset C: `https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@1&family=Space+Mono:wght@400;700&display=swap`
 - Preset D: `https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Fira+Code:wght@400;500&display=swap`
+- Preset E: `https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Bebas+Neue&family=Source+Code+Pro:wght@400;500&display=swap`
+- Preset F: `https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap`
+- Preset G: `https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@1,400;1,600&family=Roboto+Mono:wght@400;500&display=swap`
+- Preset H: `https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap`
+- Preset I: `https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,600&family=Courier+Prime:wght@400;700&display=swap`
+- Preset J: `https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:ital,wght@1,300;1,600&family=DM+Mono:wght@400;500&display=swap`
+- Preset custom: use the Google Fonts URL you built in Phase 0 for the 3 chosen fonts
 
 ```astro
 ---
@@ -727,13 +884,21 @@ const navLinks = [
 import { brand } from '../data/brand'
 
 // Preset hero line patterns
-const heroPatterns = {
+const heroPatterns: Record<string, { line1: string; line2: string }> = {
   A: { line1: `${brand.valueProp1.split(' ')[0]} is the`, line2: 'Difference.' },
   B: { line1: `${brand.name} meets`, line2: 'Precision.' },
   C: { line1: 'Control the', line2: 'Outcome.' },
   D: { line1: `${brand.valueProp1.split(' ')[0]} beyond`, line2: 'Limits.' },
+  E: { line1: `${brand.name}.`, line2: 'Done Right.' },
+  F: { line1: 'Clarity.', line2: 'Delivered.' },
+  G: { line1: 'Your Best', line2: 'Self Awaits.' },
+  H: { line1: 'Push Beyond', line2: 'The Limit.' },
+  I: { line1: 'Food Made', line2: 'With Love.' },
+  J: { line1: 'Glow From', line2: 'Within.' },
+  // For custom: hero lines are resolved in Phase 0 and injected here at build time
+  custom: { line1: brand.purpose.split(' ').slice(0, 3).join(' '), line2: 'Today.' },
 }
-const hero = heroPatterns[brand.preset]
+const hero = heroPatterns[brand.preset] ?? heroPatterns['custom']
 ---
 
 <section
